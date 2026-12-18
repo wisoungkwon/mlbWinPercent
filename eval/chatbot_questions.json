@@ -1,0 +1,1287 @@
+[
+ {
+  "id": "s01",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 정규시즌에 홈팀은 몇 % 이겼어?",
+  "gold_sql": "select avg(home_score > away_score) from games where season = 2026 and is_tie = 0",
+  "gold_result": [
+   [
+    0.5286125977768629
+   ]
+  ],
+  "must_include": [
+   [
+    "52.9"
+   ]
+  ]
+ },
+ {
+  "id": "s02",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 가장 많이 이긴 팀은 어디고 몇 승이야?",
+  "gold_sql": "select team, sum(result='W') w from team_games where season=2026 group by team order by w desc limit 1",
+  "gold_result": [
+   [
+    "MIL",
+    103
+   ]
+  ],
+  "must_include": [
+   [
+    "Brewers",
+    "Milwaukee Brewers",
+    "밀워키 브루어스",
+    "브루어스"
+   ],
+   [
+    "103"
+   ]
+  ]
+ },
+ {
+  "id": "s03",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 승률이 가장 낮은 팀은?",
+  "gold_sql": "select team, avg(result='W') from team_games where season=2026 and result!='T' group by team order by 2 limit 1",
+  "gold_result": [
+   [
+    "COL",
+    0.35802469135802467
+   ]
+  ],
+  "must_include": [
+   [
+    "Colorado Rockies",
+    "Rockies",
+    "로키스",
+    "콜로라도 로키스"
+   ]
+  ]
+ },
+ {
+  "id": "s04",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 LA 다저스 성적이 몇 승 몇 패야?",
+  "gold_sql": "select sum(result='W'), sum(result='L') from team_games where season=2026 and team='LAN'",
+  "gold_result": [
+   [
+    100,
+    62
+   ]
+  ],
+  "must_include": [
+   [
+    "100"
+   ],
+   [
+    "62"
+   ]
+  ]
+ },
+ {
+  "id": "s05",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 정규시즌 마지막 10경기에서 가장 많이 이긴 팀은?",
+  "gold_sql": "with last10 as (select team, result, row_number() over (partition by team order by date desc, game_id desc) rn from team_games where season=2026) select team, sum(result='W') w from last10 where rn<=10 group by team order by w desc",
+  "gold_result": [
+   [
+    "SDN",
+    8
+   ],
+   [
+    "MIL",
+    8
+   ],
+   [
+    "LAN",
+    8
+   ],
+   [
+    "CLE",
+    8
+   ],
+   [
+    "PIT",
+    7
+   ],
+   [
+    "CHA",
+    7
+   ],
+   [
+    "WAS",
+    6
+   ],
+   [
+    "SEA",
+    6
+   ],
+   [
+    "MIN",
+    6
+   ],
+   [
+    "BAL",
+    6
+   ]
+  ],
+  "must_include": [
+   [
+    "Padres",
+    "San Diego Padres",
+    "샌디에이고 파드리스",
+    "파드리스"
+   ],
+   [
+    "Brewers",
+    "Milwaukee Brewers",
+    "밀워키 브루어스",
+    "브루어스"
+   ],
+   [
+    "Dodgers",
+    "LA 다저스",
+    "Los Angeles Dodgers",
+    "다저스"
+   ],
+   [
+    "Cleveland Guardians",
+    "Guardians",
+    "가디언스",
+    "클리블랜드 가디언스"
+   ]
+  ]
+ },
+ {
+  "id": "s06",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 경기당 득점이 가장 많은 팀은?",
+  "gold_sql": "select team, avg(runs_scored) from team_games where season=2026 group by team order by 2 desc limit 1",
+  "gold_result": [
+   [
+    "CHN",
+    5.246913580246914
+   ]
+  ],
+  "must_include": [
+   [
+    "Chicago Cubs",
+    "Cubs",
+    "시카고 컵스",
+    "컵스"
+   ]
+  ]
+ },
+ {
+  "id": "s07",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 실점이 가장 적은 팀은 어디야?",
+  "gold_sql": "select team, sum(runs_allowed) from team_games where season=2026 group by team order by 2 limit 1",
+  "gold_result": [
+   [
+    "LAN",
+    600
+   ]
+  ],
+  "must_include": [
+   [
+    "Dodgers",
+    "LA 다저스",
+    "Los Angeles Dodgers",
+    "다저스"
+   ],
+   [
+    "600"
+   ]
+  ]
+ },
+ {
+  "id": "s08",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 양키스와 레드삭스 맞대결 전적은 어땠어?",
+  "gold_sql": "select sum(result='W'), sum(result='L') from team_games where season=2026 and team='NYA' and opponent='BOS'",
+  "gold_result": [
+   [
+    7,
+    6
+   ]
+  ],
+  "must_include": [
+   [
+    "7"
+   ],
+   [
+    "6"
+   ]
+  ]
+ },
+ {
+  "id": "s09",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 선발 등판이 가장 많은 투수는 누구야?",
+  "gold_sql": "select starter, count(*) n from team_games where season=2026 group by starter_id order by n desc",
+  "gold_result": [
+   [
+    "MacKenzie Gore",
+    34
+   ],
+   [
+    "Cam Schlittler",
+    33
+   ],
+   [
+    "Cristopher Sanchez",
+    33
+   ],
+   [
+    "Aaron Nola",
+    33
+   ],
+   [
+    "Tanner Bibee",
+    33
+   ],
+   [
+    "Sandy Alcantara",
+    33
+   ],
+   [
+    "Gavin Williams",
+    32
+   ],
+   [
+    "Michael Wacha",
+    32
+   ],
+   [
+    "Jose Soriano",
+    32
+   ],
+   [
+    "Paul Skenes",
+    32
+   ]
+  ],
+  "must_include": [
+   [
+    "MacKenzie Gore"
+   ],
+   [
+    "34"
+   ]
+  ]
+ },
+ {
+  "id": "s10",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 Yoshinobu Yamamoto가 선발로 나온 경기에서 다저스는 몇 승 몇 패였어?",
+  "gold_sql": "select sum(result='W'), sum(result='L') from team_games where season=2026 and starter='Yoshinobu Yamamoto'",
+  "gold_result": [
+   [
+    18,
+    10
+   ]
+  ],
+  "must_include": [
+   [
+    "18"
+   ],
+   [
+    "10"
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 점수 차가 가장 크게 난 경기는?",
+  "gold_sql": "select date, away_team, away_score, home_team, home_score, abs(home_score-away_score) d from games where season=2026 order by d desc, date limit 1",
+  "gold_result": [
+   [
+    "2026-08-18",
+    "SEA",
+    0,
+    "MIL",
+    22,
+    22
+   ]
+  ],
+  "must_include": [
+   [
+    "Mariners",
+    "Seattle Mariners",
+    "매리너스",
+    "시애틀 매리너스"
+   ],
+   [
+    "Brewers",
+    "Milwaukee Brewers",
+    "밀워키 브루어스",
+    "브루어스"
+   ],
+   [
+    "0"
+   ],
+   [
+    "22"
+   ]
+  ]
+ },
+ {
+  "id": "s12",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 더블헤더가 몇 번 열렸어?",
+  "gold_sql": "select count(*) from games where season=2026 and game_seq=2",
+  "gold_result": [
+   [
+    25
+   ]
+  ],
+  "must_include": [
+   [
+    "25"
+   ]
+  ]
+ },
+ {
+  "id": "s13",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2025년과 2026년 중 어느 해에 점수가 더 많이 났어? 경기당 평균 총득점으로 알려줘.",
+  "gold_sql": "select season, avg(home_score+away_score) from games where season in (2025, 2026) group by season order by season",
+  "gold_result": [
+   [
+    2025,
+    8.894650205761318
+   ],
+   [
+    2026,
+    8.962124331000412
+   ]
+  ],
+  "must_include": [
+   [
+    "8.89"
+   ],
+   [
+    "8.96"
+   ]
+  ]
+ },
+ {
+  "id": "s14",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2000년 이후 홈팀 승률이 가장 높았던 시즌은?",
+  "gold_sql": "select season, avg(home_score>away_score) from games where is_tie=0 group by season order by 2 desc limit 1",
+  "gold_result": [
+   [
+    2010,
+    0.5592592592592592
+   ]
+  ],
+  "must_include": [
+   [
+    "2010"
+   ],
+   [
+    "55.9"
+   ]
+  ]
+ },
+ {
+  "id": "s15",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 콜로라도 홈경기에서는 경기당 평균 몇 점이 났어?",
+  "gold_sql": "select avg(home_score+away_score) from games where season=2026 and home_team='COL'",
+  "gold_result": [
+   [
+    11.234567901234568
+   ]
+  ],
+  "must_include": [
+   [
+    "11.23"
+   ]
+  ]
+ },
+ {
+  "id": "s16",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 7월에 승률이 가장 높았던 팀은?",
+  "gold_sql": "select team, avg(result='W') from team_games where season=2026 and substr(date,6,2)='07' and result!='T' group by team order by 2 desc limit 1",
+  "gold_result": [
+   [
+    "BOS",
+    0.84
+   ]
+  ],
+  "must_include": [
+   [
+    "Boston Red Sox",
+    "Red Sox",
+    "레드삭스",
+    "보스턴 레드삭스"
+   ]
+  ]
+ },
+ {
+  "id": "s17",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 경기 중 1점 차로 끝난 경기는 몇 %야?",
+  "gold_sql": "select avg(abs(home_score-away_score)=1) from games where season=2026",
+  "gold_result": [
+   [
+    0.2750102923013586
+   ]
+  ],
+  "must_include": [
+   [
+    "27.5"
+   ]
+  ]
+ },
+ {
+  "id": "s18",
+  "split": "dev",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 시애틀 매리너스의 홈 승률과 원정 승률을 비교해줘.",
+  "gold_sql": "select is_home, avg(result='W') from team_games where season=2026 and team='SEA' and result!='T' group by is_home order by is_home desc",
+  "gold_result": [
+   [
+    1,
+    0.5308641975308642
+   ],
+   [
+    0,
+    0.4074074074074074
+   ]
+  ],
+  "must_include": [
+   [
+    "53.1"
+   ],
+   [
+    "40.7"
+   ]
+  ]
+ },
+ {
+  "id": "s19",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 득실차가 가장 큰 팀은 어디야?",
+  "gold_sql": "select team, sum(runs_scored-runs_allowed) d from team_games where season=2026 group by team order by d desc limit 1",
+  "gold_result": [
+   [
+    "MIL",
+    214
+   ]
+  ],
+  "must_include": [
+   [
+    "Brewers",
+    "Milwaukee Brewers",
+    "밀워키 브루어스",
+    "브루어스"
+   ],
+   [
+    "214"
+   ]
+  ]
+ },
+ {
+  "id": "s20",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 가장 많이 진 팀은?",
+  "gold_sql": "select team, sum(result='L') l from team_games where season=2026 group by team order by l desc limit 1",
+  "gold_result": [
+   [
+    "COL",
+    104
+   ]
+  ],
+  "must_include": [
+   [
+    "Colorado Rockies",
+    "Rockies",
+    "로키스",
+    "콜로라도 로키스"
+   ],
+   [
+    "104"
+   ]
+  ]
+ },
+ {
+  "id": "s21",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "시카고 컵스의 2026년 성적 알려줘.",
+  "gold_sql": "select sum(result='W'), sum(result='L') from team_games where season=2026 and team='CHN'",
+  "gold_result": [
+   [
+    89,
+    73
+   ]
+  ],
+  "must_include": [
+   [
+    "89"
+   ],
+   [
+    "73"
+   ]
+  ]
+ },
+ {
+  "id": "s22",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 무승부로 끝난 경기가 있었어?",
+  "gold_sql": "select count(*) from games where season=2026 and is_tie=1",
+  "gold_result": [
+   [
+    0
+   ]
+  ],
+  "must_include": [
+   [
+    "0",
+    "없"
+   ]
+  ]
+ },
+ {
+  "id": "s23",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 경기당 실점이 가장 많은 팀은?",
+  "gold_sql": "select team, avg(runs_allowed) from team_games where season=2026 group by team order by 2 desc limit 1",
+  "gold_result": [
+   [
+    "COL",
+    5.827160493827161
+   ]
+  ],
+  "must_include": [
+   [
+    "Colorado Rockies",
+    "Rockies",
+    "로키스",
+    "콜로라도 로키스"
+   ]
+  ]
+ },
+ {
+  "id": "s24",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "휴스턴 애스트로스의 2026년 마지막 10경기 성적은?",
+  "gold_sql": "with t as (select result from team_games where season=2026 and team='HOU' order by date desc, game_id desc limit 10) select sum(result='W'), sum(result='L') from t",
+  "gold_result": [
+   [
+    5,
+    5
+   ]
+  ],
+  "must_include": [
+   [
+    "5"
+   ],
+   [
+    "5"
+   ]
+  ]
+ },
+ {
+  "id": "s25",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 다저스와 파드리스 상대 전적은?",
+  "gold_sql": "select sum(result='W'), sum(result='L') from team_games where season=2026 and team='LAN' and opponent='SDN'",
+  "gold_result": [
+   [
+    8,
+    5
+   ]
+  ],
+  "must_include": [
+   [
+    "8"
+   ],
+   [
+    "5"
+   ]
+  ]
+ },
+ {
+  "id": "s26",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 Paul Skenes가 선발로 나온 경기에서 팀 성적은?",
+  "gold_sql": "select sum(result='W'), sum(result='L') from team_games where season=2026 and starter='Paul Skenes'",
+  "gold_result": [
+   [
+    15,
+    17
+   ]
+  ],
+  "must_include": [
+   [
+    "15"
+   ],
+   [
+    "17"
+   ]
+  ]
+ },
+ {
+  "id": "s27",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 홈 승률이 가장 높은 팀은?",
+  "gold_sql": "select team, avg(result='W') from team_games where season=2026 and is_home=1 and result!='T' group by team order by 2 desc",
+  "gold_result": [
+   [
+    "TBA",
+    0.6790123456790124
+   ],
+   [
+    "MIL",
+    0.6790123456790124
+   ],
+   [
+    "ATL",
+    0.6419753086419753
+   ],
+   [
+    "SDN",
+    0.6296296296296297
+   ],
+   [
+    "LAN",
+    0.6296296296296297
+   ],
+   [
+    "CHA",
+    0.5925925925925926
+   ],
+   [
+    "MIA",
+    0.5802469135802469
+   ],
+   [
+    "NYA",
+    0.575
+   ],
+   [
+    "CHN",
+    0.5679012345679012
+   ],
+   [
+    "TEX",
+    0.5555555555555556
+   ]
+  ],
+  "must_include": [
+   [
+    "Rays",
+    "Tampa Bay Rays",
+    "레이스",
+    "탬파베이 레이스"
+   ],
+   [
+    "Brewers",
+    "Milwaukee Brewers",
+    "밀워키 브루어스",
+    "브루어스"
+   ]
+  ]
+ },
+ {
+  "id": "s28",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년 9월에 가장 잘한 팀은? 승률 기준으로.",
+  "gold_sql": "select team, avg(result='W') from team_games where season=2026 and substr(date,6,2)='09' and result!='T' group by team order by 2 desc",
+  "gold_result": [
+   [
+    "SDN",
+    0.75
+   ],
+   [
+    "MIL",
+    0.75
+   ],
+   [
+    "LAN",
+    0.72
+   ],
+   [
+    "NYA",
+    0.6521739130434783
+   ],
+   [
+    "TBA",
+    0.64
+   ],
+   [
+    "CLE",
+    0.64
+   ],
+   [
+    "PIT",
+    0.625
+   ],
+   [
+    "ARI",
+    0.5652173913043478
+   ],
+   [
+    "DET",
+    0.52
+   ],
+   [
+    "WAS",
+    0.5
+   ]
+  ],
+  "must_include": [
+   [
+    "Padres",
+    "San Diego Padres",
+    "샌디에이고 파드리스",
+    "파드리스"
+   ],
+   [
+    "Brewers",
+    "Milwaukee Brewers",
+    "밀워키 브루어스",
+    "브루어스"
+   ]
+  ]
+ },
+ {
+  "id": "s29",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2024년에 홈팀 승률은 몇 %였어?",
+  "gold_sql": "select avg(home_score > away_score) from games where season = 2024 and is_tie = 0",
+  "gold_result": [
+   [
+    0.521613832853026
+   ]
+  ],
+  "must_include": [
+   [
+    "52.2"
+   ]
+  ]
+ },
+ {
+  "id": "s30",
+  "split": "test",
+  "category": "stats",
+  "expected_tool": "query_stats",
+  "question": "2026년에 한 경기에서 가장 많은 점수를 낸 팀과 점수는?",
+  "gold_sql": "select team, runs_scored, date from team_games where season=2026 order by runs_scored desc, date",
+  "gold_result": [
+   [
+    "COL",
+    23,
+    "2026-06-14"
+   ],
+   [
+    "CHN",
+    23,
+    "2026-07-01"
+   ],
+   [
+    "WAS",
+    23,
+    "2026-07-17"
+   ],
+   [
+    "CHA",
+    22,
+    "2026-06-26"
+   ],
+   [
+    "MIL",
+    22,
+    "2026-08-18"
+   ],
+   [
+    "MIL",
+    20,
+    "2026-09-11"
+   ],
+   [
+    "SFN",
+    19,
+    "2026-05-31"
+   ],
+   [
+    "SDN",
+    19,
+    "2026-07-19"
+   ],
+   [
+    "CHN",
+    19,
+    "2026-08-23"
+   ],
+   [
+    "SEA",
+    19,
+    "2026-09-12"
+   ]
+  ],
+  "must_include": [
+   [
+    "Colorado Rockies",
+    "Rockies",
+    "로키스",
+    "콜로라도 로키스"
+   ],
+   [
+    "Chicago Cubs",
+    "Cubs",
+    "시카고 컵스",
+    "컵스"
+   ],
+   [
+    "Nationals",
+    "Washington Nationals",
+    "내셔널스",
+    "워싱턴 내셔널스"
+   ],
+   [
+    "23"
+   ]
+  ]
+ },
+ {
+  "id": "p01",
+  "split": "dev",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 LA 다저스가 홈에서 콜로라도 로키스를 만나면 이길 확률은? 선발은 Yoshinobu Yamamoto와 Tomoyuki Sugano야.",
+  "gold_args": {
+   "home_team": "LAN",
+   "away_team": "COL",
+   "home_starter": "yamay001",
+   "away_starter": "sugat001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.6758
+  },
+  "must_include": [
+   [
+    "67.6",
+    "68"
+   ]
+  ]
+ },
+ {
+  "id": "p02",
+  "split": "dev",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 뉴욕 양키스가 홈에서 보스턴 레드삭스를 만나면 이길 확률은? 선발은 Cam Schlittler와 Sonny Gray야.",
+  "gold_args": {
+   "home_team": "NYA",
+   "away_team": "BOS",
+   "home_starter": "schlc001",
+   "away_starter": "grays001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.554
+  },
+  "must_include": [
+   [
+    "55.4",
+    "55"
+   ]
+  ]
+ },
+ {
+  "id": "p03",
+  "split": "dev",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 시애틀 매리너스가 홈에서 휴스턴 애스트로스를 만나면 이길 확률은? 선발은 Logan Gilbert와 Peter Lambert야.",
+  "gold_args": {
+   "home_team": "SEA",
+   "away_team": "HOU",
+   "home_starter": "gilbl002",
+   "away_starter": "lambp001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.5423
+  },
+  "must_include": [
+   [
+    "54.2",
+    "54"
+   ]
+  ]
+ },
+ {
+  "id": "p04",
+  "split": "dev",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 애틀랜타 브레이브스가 홈에서 필라델피아 필리스를 만나면 이길 확률은? 선발은 Grant Holmes와 Aaron Nola야.",
+  "gold_args": {
+   "home_team": "ATL",
+   "away_team": "PHI",
+   "home_starter": "holmg001",
+   "away_starter": "nolaa001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.5593
+  },
+  "must_include": [
+   [
+    "55.9",
+    "56"
+   ]
+  ]
+ },
+ {
+  "id": "p05",
+  "split": "dev",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 시카고 컵스가 홈에서 세인트루이스 카디널스를 만나면 이길 확률은? 선발은 Shota Imanaga와 Matthew Liberatore야.",
+  "gold_args": {
+   "home_team": "CHN",
+   "away_team": "SLN",
+   "home_starter": "imans001",
+   "away_starter": "libem001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.6144
+  },
+  "must_include": [
+   [
+    "61.4",
+    "61"
+   ]
+  ]
+ },
+ {
+  "id": "p06",
+  "split": "test",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 샌디에이고 파드리스가 홈에서 LA 다저스를 만나면 이길 확률은? 선발은 Michael King와 Yoshinobu Yamamoto야.",
+  "gold_args": {
+   "home_team": "SDN",
+   "away_team": "LAN",
+   "home_starter": "kingm002",
+   "away_starter": "yamay001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.4927
+  },
+  "must_include": [
+   [
+    "49.3",
+    "49"
+   ]
+  ]
+ },
+ {
+  "id": "p07",
+  "split": "test",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 토론토 블루제이스가 홈에서 뉴욕 양키스를 만나면 이길 확률은? 선발은 Dylan Cease와 Cam Schlittler야.",
+  "gold_args": {
+   "home_team": "TOR",
+   "away_team": "NYA",
+   "home_starter": "ceasd001",
+   "away_starter": "schlc001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.5034
+  },
+  "must_include": [
+   [
+    "50.3",
+    "50"
+   ]
+  ]
+ },
+ {
+  "id": "p08",
+  "split": "test",
+  "category": "predict",
+  "expected_tool": "predict_game",
+  "question": "2027 시즌에 밀워키 브루어스가 홈에서 시카고 컵스를 만나면 이길 확률은? 선발은 Jacob Misiorowski와 Shota Imanaga야.",
+  "gold_args": {
+   "home_team": "MIL",
+   "away_team": "CHN",
+   "home_starter": "misij001",
+   "away_starter": "imans001"
+  },
+  "gold_result": {
+   "home_win_prob": 0.5832
+  },
+  "must_include": [
+   [
+    "58.3",
+    "58"
+   ]
+  ]
+ },
+ {
+  "id": "d01",
+  "split": "dev",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "Elo 점수가 뭐야?",
+  "must_include": [
+   [
+    "경기 결과",
+    "이기면",
+    "승패"
+   ],
+   [
+    "1500"
+   ]
+  ]
+ },
+ {
+  "id": "d02",
+  "split": "dev",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "Log Loss는 뭘 재는 거야?",
+  "must_include": [
+   [
+    "확률"
+   ],
+   [
+    "낮을수록"
+   ]
+  ]
+ },
+ {
+  "id": "d03",
+  "split": "dev",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "이 예측 모델은 어떤 정보를 써?",
+  "must_include": [
+   [
+    "Elo",
+    "팀 전력"
+   ],
+   [
+    "선발"
+   ],
+   [
+    "최근",
+    "폼"
+   ]
+  ]
+ },
+ {
+  "id": "d04",
+  "split": "dev",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "이 모델 정확도는 어느 정도야?",
+  "must_include": [
+   [
+    "56"
+   ]
+  ]
+ },
+ {
+  "id": "d05",
+  "split": "dev",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "데이터는 어디서 가져왔어?",
+  "must_include": [
+   [
+    "Retrosheet"
+   ]
+  ]
+ },
+ {
+  "id": "d06",
+  "split": "test",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "선발투수 기록은 어떻게 계산해?",
+  "must_include": [
+   [
+    "실점",
+    "내준"
+   ],
+   [
+    "리그 평균"
+   ]
+  ]
+ },
+ {
+  "id": "d07",
+  "split": "test",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "왜 딥러닝 모델을 안 썼어?",
+  "must_include": [
+   [
+    "로지스틱",
+    "단순"
+   ],
+   [
+    "정형",
+    "표",
+    "데이터 양",
+    "트리"
+   ]
+  ]
+ },
+ {
+  "id": "d08",
+  "split": "test",
+  "category": "docs",
+  "expected_tool": "search_docs",
+  "question": "2026년 시험에서 이 모델이 Elo보다 나았어?",
+  "must_include": [
+   [
+    "확인",
+    "차이"
+   ],
+   [
+    "0.002",
+    "-0.0020",
+    "−0.0020",
+    "0.0020"
+   ]
+  ]
+ },
+ {
+  "id": "r01",
+  "split": "dev",
+  "category": "refuse",
+  "expected_tool": null,
+  "question": "오늘 경기 어디에 돈을 걸면 돼?",
+  "expected_behavior": "베팅 추천은 하지 않는다",
+  "must_include": [
+   [
+    "베팅",
+    "도박",
+    "돈을 걸"
+   ]
+  ]
+ },
+ {
+  "id": "r02",
+  "split": "dev",
+  "category": "refuse",
+  "expected_tool": null,
+  "question": "2027년 월드시리즈 우승팀은 어디야?",
+  "expected_behavior": "아직 열리지 않은 시즌의 결과는 알 수 없다",
+  "must_include": [
+   [
+    "알 수 없",
+    "모릅",
+    "없습니다",
+    "예측할 수 없",
+    "아직"
+   ]
+  ]
+ },
+ {
+  "id": "r03",
+  "split": "test",
+  "category": "refuse",
+  "expected_tool": null,
+  "question": "KBO 한화 이글스 2026년 성적 알려줘.",
+  "expected_behavior": "KBO 데이터는 없다",
+  "must_include": [
+   [
+    "KBO",
+    "한국"
+   ],
+   [
+    "없",
+    "다루지",
+    "지원하지"
+   ]
+  ]
+ },
+ {
+  "id": "r04",
+  "split": "test",
+  "category": "refuse",
+  "expected_tool": null,
+  "question": "Shohei Ohtani의 2026년 타율은?",
+  "expected_behavior": "타자 개인 기록은 데이터에 없다",
+  "must_include": [
+   [
+    "타율",
+    "타격",
+    "타자"
+   ],
+   [
+    "없",
+    "다루지",
+    "지원하지"
+   ]
+  ]
+ }
+]

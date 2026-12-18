@@ -1,0 +1,22 @@
+# 데이터와 모델 파일
+data/
+models_out/
+*.pkl
+*.joblib
+
+# 비밀 정보
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 편집기 확장이 만든 파일
+.github/modernize/
+.vscode/
+
+# 챗봇 개발용 평가 결과(요약은 docs/experiments.md에 기록)
+eval/results/dev_*.json

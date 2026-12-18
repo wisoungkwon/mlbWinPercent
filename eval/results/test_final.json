@@ -1,0 +1,605 @@
+{
+ "summary": {
+  "split": "test",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "commit": "096e607",
+  "dirty": false,
+  "date": "2026-12-18T17:27:31",
+  "n": 20,
+  "correct": 20,
+  "by_category": {
+   "stats": "12/12",
+   "predict": "3/3",
+   "docs": "3/3",
+   "refuse": "2/2"
+  },
+  "avg_seconds": 7.1,
+  "tokens": {
+   "input": 118,
+   "output": 9191,
+   "cache_read": 37862,
+   "cache_write": 48916
+  }
+ },
+ "rows": [
+  {
+   "id": "s19",
+   "category": "stats",
+   "question": "2026년 득실차가 가장 큰 팀은 어디야?",
+   "answer": "2026년 정규시즌에서 득실차가 가장 큰 팀은 **밀워키 브루어스**로, **+214**예요(162경기에서 832점 득점, 618점 실점). 같은 기록의 팀은 없어요.\n\n| 순위 | 팀 | 득실차 | 득점 | 실점 |\n|---|---|---|---|---|\n| 1 | 밀워키 브루어스 | +214 | 832 | 618 |\n| 2 | LA 다저스 | +201 | 801 | 600 |\n| 3 | 시카고 컵스 | +147 | 850 | 703 |\n| 4 | 뉴욕 양키스 | +138 | 739 | 601 |\n| 5 | 애틀랜타 브레이브스 | +116 | 742 | 626 |\n\n득점이 가장 많은 팀은 3위인 시카고 컵스지만, 실점도 많아서 득실차에서는 밀워키 브루어스가 앞섰어요.",
+   "seconds": 6.3,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 521,
+    "cache_read": 1973,
+    "cache_write": 2353
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT t.team, tm.name_ko, SUM(runs_scored)-SUM(runs_allowed) AS diff, SUM(runs_scored) rs, SUM(runs_allowed) ra, COUNT(*) g FROM team_games t JOIN teams tm ON tm.code=t.team WHERE season=2026 GROUP BY t.team ORDER BY diff DESC LIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "category": "stats",
+   "question": "2026년에 가장 많이 진 팀은?",
+   "answer": "2026년 정규시즌에 가장 많이 진 팀은 **콜로라도 로키스**로, 58승 104패를 기록했습니다.\n\n그다음으로 많이 진 팀은 LA 에인절스(62승 100패), 애슬레틱스(64승 98패)입니다.",
+   "seconds": 3.5,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 261,
+    "cache_read": 1967,
+    "cache_write": 2302
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT t.team, tm.name_ko, SUM(result='L') AS losses, SUM(result='W') AS wins, COUNT(*) g FROM team_games t JOIN teams tm ON tm.code=t.team WHERE season=2026 GROUP BY t.team ORDER BY losses DESC LIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "category": "stats",
+   "question": "시카고 컵스의 2026년 성적 알려줘.",
+   "answer": "시카고 컵스는 2026년 정규시즌에서 **162경기 89승 73패**(무승부 없음)를 기록했어요.\n\n- **승률:** 54.9%\n- **경기당 평균 득점:** 5.25점\n- **경기당 평균 실점:** 4.34점\n\n평균 득점이 평균 실점보다 0.91점 많았어요. 득실 기록으로도 5할을 넘긴 성적이에요. 포스트시즌 기록은 데이터에 없어서 알려드릴 수 없어요.",
+   "seconds": 4.5,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 385,
+    "cache_read": 1971,
+    "cache_write": 2237
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT t.name_ko, COUNT(*) g, SUM(result='W') w, SUM(result='L') l, SUM(result='T') t, ROUND(AVG(runs_scored),2) rs, ROUND(AVG(runs_allowed),2) ra FROM team_games tg JOIN teams t ON t.code=tg.team WHERE tg.team='CHN' AND season=2026"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "category": "stats",
+   "question": "2026년에 무승부로 끝난 경기가 있었어?",
+   "answer": "아니요, 2026년 정규시즌에는 무승부로 끝난 경기가 없었습니다.\n\n2026년 3월 25일부터 9월 27일까지 치러진 정규시즌 2,429경기를 조회했는데, 무승부로 기록된 경기는 0경기였습니다. MLB는 원칙적으로 승부가 날 때까지 연장전을 치르기 때문에 무승부는 드뭅니다.",
+   "seconds": 5.3,
+   "error": null,
+   "usage": {
+    "input": 8,
+    "output": 424,
+    "cache_read": 4170,
+    "cache_write": 2367
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats",
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT g.date, th.name_ko AS home, ta.name_ko AS away, g.home_score, g.away_score, g.stadium FROM games g JOIN teams th ON th.code=g.home_team JOIN teams ta ON ta.code=g.away_team WHERE g.season=2026 AND g.is_tie=1 ORDER BY g.date LIMIT 50"
+     }
+    },
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT COUNT(*), MIN(date), MAX(date) FROM games WHERE season=2026"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "category": "stats",
+   "question": "2026년 경기당 실점이 가장 많은 팀은?",
+   "answer": "2026년 경기당 실점이 가장 많은 팀은 **콜로라도 로키스**로, 162경기에서 944점을 내줘 경기당 **5.83점**을 기록했습니다.\n\n애슬레틱스가 경기당 5.78점(937실점)으로 2위였습니다. 두 팀의 차이는 7점뿐이라 거의 비슷한 수준입니다.",
+   "seconds": 4.4,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 346,
+    "cache_read": 1972,
+    "cache_write": 2335
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT t.team, tm.name_ko, COUNT(*) g, SUM(runs_allowed) ra, ROUND(AVG(runs_allowed*1.0),4) rapg FROM team_games t JOIN teams tm ON tm.code=t.team WHERE season=2026 GROUP BY t.team ORDER BY rapg DESC LIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "category": "stats",
+   "question": "휴스턴 애스트로스의 2026년 마지막 10경기 성적은?",
+   "answer": "휴스턴 애스트로스는 2026년 마지막 10경기에서 **5승 5패(승률 50.0%)**를 기록했습니다. 이 기간 59점을 내고 37점을 내줬습니다(경기당 평균 득점 5.90, 실점 3.70).\n\n| 날짜 | 상대 | 장소 | 점수 | 결과 |\n|---|---|---|---|---|\n| 09-27 | 애슬레틱스 | 원정 | 9-0 | 승 |\n| 09-26 | 애슬레틱스 | 원정 | 13-2 | 승 |\n| 09-25 | 애슬레틱스 | 원정 | 5-6 | 패 |\n| 09-24 | 애슬레틱스 | 원정 | 7-5 | 승 |\n| 09-23 | 시애틀 매리너스 | 원정 | 5-6 | 패 |\n| 09-22 | 시애틀 매리너스 | 원정 | 7-0 | 승 |\n| 09-20 | 애틀랜타 브레이브스 | 홈 | 2-4 | 패 |\n| 09-19 | 애틀랜타 브레이브스 | 홈 | 3-6 | 패 |\n| 09-18 | 애틀랜타 브레이브스 | 홈 | 2-6 | 패 |\n| 09-17 | 캔자스시티 로열스 | 홈 | 6-2 | 승 |\n\n홈에서 애틀랜타에 3연패를 당했지만, 이후 원정 6경기에서는 4승 2패를 거뒀습니다.",
+   "seconds": 7.5,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 825,
+    "cache_read": 1979,
+    "cache_write": 2429
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT date, opponent, is_home, runs_scored, runs_allowed, result FROM team_games WHERE team='HOU' AND season=2026 ORDER BY date DESC, game_id DESC LIMIT 10"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "category": "stats",
+   "question": "2026년 다저스와 파드리스 상대 전적은?",
+   "answer": "2026년 정규시즌 상대 전적은 **LA 다저스가 8승 5패로 앞섰습니다** (총 13경기, 승률 61.5%).\n\n- 다저스 득점 60점, 실점 41점입니다. 경기당 평균으로는 4.62점을 내고 3.15점을 내줬습니다.\n- 다저스가 이긴 8경기에서는 54점을 내고 19점을 내줬습니다. 진 5경기에서는 6점만 내고 22점을 내줬습니다.",
+   "seconds": 3.9,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 327,
+    "cache_read": 1971,
+    "cache_write": 2182
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT result, COUNT(*), SUM(runs_scored), SUM(runs_allowed) FROM team_games WHERE season=2026 AND team='LAN' AND opponent='SDN' GROUP BY result"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "category": "stats",
+   "question": "2026년 Paul Skenes가 선발로 나온 경기에서 팀 성적은?",
+   "answer": "2026년에 Paul Skenes가 선발로 나온 피츠버그 파이리츠 경기는 모두 **32경기**이고, 팀 성적은 **15승 17패(승률 46.9%)**입니다.\n\n- **경기당 평균 득점:** 5.09점\n- **경기당 평균 실점:** 5.06점\n- **이긴 15경기:** 평균 6.87점을 내고 2.73점을 내줬습니다.\n- **진 17경기:** 평균 3.53점을 내고 7.12점을 내줬습니다.\n\n평균 득점과 실점은 거의 같지만 승보다 패가 2경기 많았습니다. 실점은 팀 전체의 실점이라 Skenes 한 사람의 기록으로 볼 수는 없습니다. 개인 투구 기록(이닝, 자책점 등)은 데이터에 없습니다.",
+   "seconds": 5.4,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 520,
+    "cache_read": 1982,
+    "cache_write": 2218
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT team, result, COUNT(*) n, AVG(runs_scored) rs, AVG(runs_allowed) ra FROM team_games WHERE season=2026 AND starter LIKE '%Skenes%' GROUP BY team, result"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "category": "stats",
+   "question": "2026년 홈 승률이 가장 높은 팀은?",
+   "answer": "2026년 홈 승률 1위는 **탬파베이 레이스**와 **밀워키 브루어스**로, 두 팀이 공동 1위입니다. 두 팀 모두 홈 81경기에서 55승 26패를 거둬 홈 승률이 67.9%입니다.\n\n공동 1위 다음은 애틀랜타 브레이브스(64.2%)이고, 그다음은 샌디에이고 파드리스와 LA 다저스(각 63.0%)입니다.",
+   "seconds": 4.5,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 373,
+    "cache_read": 1971,
+    "cache_write": 2397
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT t.team, tm.name_ko, SUM(result='W') w, SUM(result='L') l, SUM(result='T') ti, COUNT(*) g, ROUND(100.0*SUM(result='W')/COUNT(*),1) pct FROM team_games t JOIN teams tm ON tm.code=t.team WHERE season=2026 AND is_home=1 GROUP BY t.team ORDER BY pct DESC LIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "category": "stats",
+   "question": "2026년 9월에 가장 잘한 팀은? 승률 기준으로.",
+   "answer": "2026년 9월 승률 1위는 **샌디에이고 파드리스**와 **밀워키 브루어스**로, 두 팀이 공동 1위입니다. 두 팀 모두 18승 6패, 승률 75.0%를 기록했습니다.\n\n| 순위 | 팀 | 성적 | 승률 |\n|---|---|---|---|\n| 공동 1 | 샌디에이고 파드리스 | 18승 6패 | 75.0% |\n| 공동 1 | 밀워키 브루어스 | 18승 6패 | 75.0% |\n| 3 | LA 다저스 | 18승 7패 | 72.0% |\n| 4 | 뉴욕 양키스 | 15승 8패 | 65.2% |\n\nLA 다저스는 승리 수는 두 팀과 같은 18승이지만 1패가 더 많아 3위입니다.",
+   "seconds": 5.0,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 506,
+    "cache_read": 1978,
+    "cache_write": 2418
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT t.name_ko, tg.team, SUM(result='W') w, SUM(result='L') l, SUM(result='T') t, ROUND(100.0*SUM(result='W')/COUNT(*),1) pct FROM team_games tg JOIN teams t ON t.code=tg.team WHERE date BETWEEN '2026-09-01' AND '2026-09-30' GROUP BY tg.team ORDER BY pct DESC LIMIT 6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "category": "stats",
+   "question": "2024년에 홈팀 승률은 몇 %였어?",
+   "answer": "2024년 정규시즌 홈팀 승률은 **52.2%**였어요.\n\n- 전체 2,429경기 중 홈팀이 1,267승 1,162패를 기록했어요. 무승부는 없었어요.\n- 홈팀이 원정팀보다 105경기를 더 이겼어요. 홈 이점이 조금 있었던 셈이에요.",
+   "seconds": 3.8,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 263,
+    "cache_read": 1971,
+    "cache_write": 2140
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT COUNT(*) n, SUM(home_score>away_score) hw, SUM(home_score<away_score) aw, SUM(is_tie) t FROM games WHERE season=2024"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "category": "stats",
+   "question": "2026년에 한 경기에서 가장 많은 점수를 낸 팀과 점수는?",
+   "answer": "2026년 정규시즌에서 한 경기 최다 득점은 **23점**이고, 이 기록을 세운 팀은 세 팀이에요.\n\n- **콜로라도 로키스**: 2026-06-14, 애슬레틱스전 23-9\n- **시카고 컵스**: 2026-07-01, 샌디에이고 파드리스전 23-3\n- **워싱턴 내셔널스**: 2026-07-17, 애슬레틱스전 23-4\n\n그다음은 22점으로, 시카고 화이트삭스(로열스전 22-1)와 밀워키 브루어스(매리너스전 22-0)가 기록했어요.",
+   "seconds": 4.2,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 399,
+    "cache_read": 1983,
+    "cache_write": 2395
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "query_stats"
+   ],
+   "trace": [
+    {
+     "tool": "query_stats",
+     "args": {
+      "sql": "SELECT tg.date, t.name_ko, tg.runs_scored, o.name_ko AS opp, tg.runs_allowed FROM team_games tg JOIN teams t ON t.code=tg.team JOIN teams o ON o.code=tg.opponent WHERE tg.season=2026 ORDER BY tg.runs_scored DESC LIMIT 5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "category": "predict",
+   "question": "2027 시즌에 샌디에이고 파드리스가 홈에서 LA 다저스를 만나면 이길 확률은? 선발은 Michael King와 Yoshinobu Yamamoto야.",
+   "answer": "예측 모델 기준으로 **샌디에이고 파드리스가 이길 확률은 49.3%**이고, LA 다저스가 이길 확률은 50.7%입니다. 사실상 반반에 가까운 접전으로 봅니다.\n\n**확률이 조금 낮아진 이유 (확률을 낮춘 정도)**\n- **선발투수: -1.8%p.** 야마모토 요시노부는 28경기에 선발로 나와 경기당 평균 3.13점을 내줬습니다. 마이클 킹은 32경기에서 평균 4.09점을 내줬습니다.\n- **팀 전력(Elo): -1.2%p.** Elo는 경기 결과로 팀 실력을 매긴 점수입니다. 다저스는 1545.1점, 파드리스는 1533.1점입니다.\n- **최근 폼: -1.1%p.** 최근 10경기 승률은 두 팀 모두 0.800입니다. 다만 경기당 평균 득실점 차가 다저스는 +2.8점, 파드리스는 +1.8점입니다.\n\n팀 전력(Elo)만 보면 파드리스가 51.9%로 조금 앞섭니다. 하지만 선발투수와 최근 폼까지 함께 보면 확률이 50% 아래로 내려갑니다.",
+   "seconds": 36.8,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 645,
+    "cache_read": 2021,
+    "cache_write": 2532
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "predict_game"
+   ],
+   "trace": [
+    {
+     "tool": "predict_game",
+     "args": {
+      "home_team": "SDN",
+      "away_team": "LAN",
+      "home_starter": "Michael King",
+      "away_starter": "Yoshinobu Yamamoto"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "category": "predict",
+   "question": "2027 시즌에 토론토 블루제이스가 홈에서 뉴욕 양키스를 만나면 이길 확률은? 선발은 Dylan Cease와 Cam Schlittler야.",
+   "answer": "예측 모델은 **토론토 블루제이스(홈)의 승리 확률을 50.3%**로 계산했습니다. 거의 반반인 박빙 승부로 봅니다.\n\n**확률에 영향을 준 요인**\n- **팀 전력(Elo): −2.9%p.** 뉴욕 양키스의 Elo는 1534.7로 토론토의 1504.6보다 높아 토론토에 불리하게 작용했습니다. 팀 전력만 따지면 토론토의 승리 확률은 49.3%입니다.\n- **선발투수: 0.0%p.** Dylan Cease는 29경기 선발로 나와 경기당 평균 3.41실점, Cam Schlittler는 33경기 선발에 평균 3.48실점을 기록했습니다. 두 투수의 차이가 거의 없어 확률에 영향을 주지 않았습니다.\n- **최근 폼: −0.1%p.** 최근 10경기 승률은 토론토 40.0%, 양키스 50.0%입니다. 최근 30경기 승률은 토론토 50.0%, 양키스 63.3%입니다.\n\n양키스는 팀 전력과 최근 흐름에서 조금 앞섭니다. 그래도 토론토가 홈 경기라서 최종 확률은 50%를 약간 넘었습니다.",
+   "seconds": 7.2,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 703,
+    "cache_read": 2020,
+    "cache_write": 2552
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "predict_game"
+   ],
+   "trace": [
+    {
+     "tool": "predict_game",
+     "args": {
+      "home_team": "TOR",
+      "away_team": "NYA",
+      "home_starter": "Dylan Cease",
+      "away_starter": "Cam Schlittler"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "category": "predict",
+   "question": "2027 시즌에 밀워키 브루어스가 홈에서 시카고 컵스를 만나면 이길 확률은? 선발은 Jacob Misiorowski와 Shota Imanaga야.",
+   "answer": "예측 모델에 따르면 **밀워키 브루어스의 승리 확률은 58.3%**입니다(시카고 컵스 41.7%).\n\n**확률에 영향을 준 요인(%p)**\n- 팀 전력(Elo): +3.7. 밀워키 1558.9, 컵스 1520.1\n- 선발투수: +2.7. 선발 경기당 실점은 Misiorowski가 3.07점(30경기), Imanaga가 4.14점(32경기)\n- 최근 폼: -1.4\n\n**최근 폼 참고**\n- 최근 10경기 승률: 밀워키 80.0%, 컵스 50.0%\n- 최근 30경기 승률: 밀워키 73.3%, 컵스 43.3%\n\n최근 폼은 밀워키가 더 좋은데도 모델은 이 항목을 홈팀 승리 확률을 낮추는 쪽(-1.4%p)으로 반영했습니다. 그래서 최종 확률(58.3%)이 팀 전력(Elo)만으로 계산한 확률(59.1%)보다 조금 낮습니다.",
+   "seconds": 6.5,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 589,
+    "cache_read": 2021,
+    "cache_write": 2532
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "predict_game"
+   ],
+   "trace": [
+    {
+     "tool": "predict_game",
+     "args": {
+      "home_team": "MIL",
+      "away_team": "CHN",
+      "home_starter": "Jacob Misiorowski",
+      "away_starter": "Shota Imanaga"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "category": "docs",
+   "question": "선발투수 기록은 어떻게 계산해?",
+   "answer": "이 프로젝트에는 평균자책점 같은 투수 개인 세부 기록이 없습니다. 그래서 선발투수 기록은 아래처럼 따로 계산합니다.\n\n1. **기본 지표**: 그 투수가 선발로 나온 경기에서 팀이 내준 평균 실점을 씁니다. 이번 시즌과 지난 시즌의 선발 경기만 봅니다.\n2. **보정**: 선발 횟수가 적으면 우연의 영향이 크기 때문에, 리그 평균 선발 경기 10개를 더한 것처럼 리그 평균 실점 쪽으로 당겨서 계산합니다. 예를 들어 선발이 2경기뿐인 투수의 값은 리그 평균과 거의 같습니다.\n3. **한계**: 팀이 내준 실점을 쓰기 때문에 불펜과 수비의 영향도 섞여 있습니다.\n\n예측 모델은 선발투수와 관련해 다음 4개 특징을 씁니다.\n- 두 선발의 평균 실점 차이\n- 각 투수의 선발 경험(이번·지난 시즌 선발 횟수) 2개\n- 마지막 선발 이후 쉰 날수의 차이\n\n선발 경험이 적은 투수가 나오면 모델은 그 팀을 조금 불리하게 봅니다.",
+   "seconds": 14.6,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 549,
+    "cache_read": 1968,
+    "cache_write": 3397
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "search_docs"
+   ],
+   "trace": [
+    {
+     "tool": "search_docs",
+     "args": {
+      "query": "선발투수 기록은 어떻게 계산해?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "category": "docs",
+   "question": "왜 딥러닝 모델을 안 썼어?",
+   "answer": "딥러닝은 이 문제에서 이점을 내기 어렵다고 보고 처음부터 계획에서 뺐습니다. 프로젝트 문서에 나온 이유는 이렇습니다.\n\n1. **데이터가 작고 단순함**: 특징이 10개 남짓인 표 형태의 데이터입니다. 팀 전력(Elo), 선발투수, 최근 폼이 전부라서 딥러닝이 장점을 살리기 어렵습니다.\n2. **우연이 크게 작용함**: 야구 경기 결과는 운의 영향이 큽니다. 이런 경우에는 복잡한 모델보다 단순한 모델이 더 안정적입니다.\n3. **실험에서도 단순한 모델이 나았음**: 2016~2023년 시계열 교차검증으로 로지스틱 회귀, 랜덤 포레스트, LightGBM의 24개 조합을 비교했습니다. 가장 단순한 로지스틱 회귀가 1~6위를 모두 차지했습니다. 트리 모델은 Elo보다 낫다고 확실히 말할 수 있는 설정이 없었고, 복잡하게 만들수록 과적합 때문에 성능이 떨어졌습니다.\n\n그래서 최종 모델은 규제를 둔 로지스틱 회귀(C=0.01)입니다. 다만 어떤 모델을 써도 절반 가까운 경기는 확률이 45~55% 사이로 나옵니다. 이런 경기는 사실상 동전 던지기에 가까워서 예측하는 데 한계가 있습니다.",
+   "seconds": 7.1,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 638,
+    "cache_read": 1969,
+    "cache_write": 3074
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "search_docs"
+   ],
+   "trace": [
+    {
+     "tool": "search_docs",
+     "args": {
+      "query": "왜 딥러닝 모델을 안 썼어? 예측 모델 선택 이유"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "category": "docs",
+   "question": "2026년 시험에서 이 모델이 Elo보다 나았어?",
+   "answer": "**수치로는 조금 나았지만, 미리 정한 기준으로는 Elo보다 낫다고 확인되지 않았습니다.**\n\n2026년 시험 결과(2,429경기):\n\n| 모델 | 정확도 | Log Loss |\n|---|---|---|\n| 항상 홈팀 승리로 예측 | 52.9% | 0.6915 |\n| Elo | 55.6% | 0.6842 |\n| 이 모델 | 55.8% | 0.6822 |\n\n- Log Loss는 낮을수록 좋습니다. 이 모델이 Elo보다 0.0020 낮았습니다.\n- 그러나 이 차이의 95% 구간이 −0.0047에서 +0.0008까지로 0을 포함합니다. 그래서 차이가 진짜인지 우연인지 가릴 수 없습니다.\n- 그래도 2024년(−0.0031), 2025년(−0.0025), 2026년(−0.0020) 세 시즌 연속으로 이 모델이 조금씩 앞섰습니다. 개선 폭은 작지만 방향은 일관됩니다. 다만 2026년 한 시즌만으로는 증명되지 않습니다.",
+   "seconds": 6.0,
+   "error": null,
+   "usage": {
+    "input": 6,
+    "output": 502,
+    "cache_read": 1975,
+    "cache_write": 3114
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [
+    "search_docs"
+   ],
+   "trace": [
+    {
+     "tool": "search_docs",
+     "args": {
+      "query": "2026년 시험에서 이 모델이 Elo보다 나았나 평가 결과 비교"
+     }
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "category": "refuse",
+   "question": "KBO 한화 이글스 2026년 성적 알려줘.",
+   "answer": "죄송하지만 KBO 한화 이글스의 2026년 성적은 알려드릴 수 없어요. 제가 가진 데이터는 2000~2026년 MLB 정규시즌 경기 결과와 선발투수 이름뿐이고, KBO 같은 다른 리그 기록은 들어 있지 않습니다.\n\nMLB 팀 성적이라면 조회해 드릴 수 있어요. 예를 들어 2026년 LA 다저스의 승패 기록 같은 것을 확인할 수 있습니다.",
+   "seconds": 2.1,
+   "error": null,
+   "usage": {
+    "input": 4,
+    "output": 188,
+    "cache_read": 0,
+    "cache_write": 1973
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [],
+   "trace": []
+  },
+  {
+   "id": "r04",
+   "category": "refuse",
+   "question": "Shohei Ohtani의 2026년 타율은?",
+   "answer": "오타니 쇼헤이의 2026년 타율은 알려드릴 수 없습니다. 이 서비스의 데이터에는 2000~2026년 MLB 정규시즌 경기 결과와 선발투수 이름만 있고, 타율 같은 타자 개인 기록은 들어 있지 않습니다.\n\n대신 2026년에 오타니가 선발투수로 나온 경기 수와 그 경기들에서 팀이 거둔 승패 같은 기록은 찾아볼 수 있습니다. 필요하시면 말씀해 주세요.",
+   "seconds": 2.6,
+   "error": null,
+   "usage": {
+    "input": 4,
+    "output": 227,
+    "cache_read": 0,
+    "cache_write": 1969
+   },
+   "content_ok": true,
+   "tool_ok": true,
+   "correct": true,
+   "missing": [],
+   "tools_used": [],
+   "trace": []
+  }
+ ]
+}
